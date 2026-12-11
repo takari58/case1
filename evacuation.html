@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>避難所検索 | しばコレ</title>
+<link rel="stylesheet" href="evacuation.css">
+<link rel="stylesheet" href="app-ui.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="shibakore-page">
+<header class="page-header evac-header">
+<a href="index.html" class="back-button" aria-label="ホームへ戻る"></a>
+<div class="app-name">しばコレ</div>
+<h1>避難所検索</h1>
+<p>現在地から一番近い避難所を表示します</p>
+</header>
+<main class="container evacuation-page">
+<a class="menu-card red" href="ar.html">
+
+    <div class="icon">
+        🚨
+    </div>
+
+    <div class="text">
+        <h2>避難所AR</h2>
+        <p>カメラで周辺の避難所を表示</p>
+    </div>
+
+    <div class="arrow">
+        ❯
+    </div>
+
+</a>
+<section class="card"><h2>最寄り避難所</h2><div id="nearestInfo">現在地を取得しています...</div></section>
+<section class="card"><h2>近い避難所 TOP5</h2><ul id="top5"></ul></section>
+<section class="card"><h2>地図</h2><div id="map"></div></section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="evacuation.js"></script>
+<script src="app-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+*,*::before,*::after {
+  box-sizing: border-box;
+}
+
+html,body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: "Yu Gothic", system-ui, sans-serif;
+  background: #eef5ff;
+  color: #222;
+}
+
+.evac-header {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #ef5a61, #dc3842);
+  color: white;
+  text-align: center;
+  padding: 54px 24px 28px;
+  position: relative;
+}
+
+.evac-header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.evac-header p {
+  margin: 6px 0 0;
+}
+
+.back {
+  position: absolute;
+  left: 12px;
+  top: 18px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.app-name {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  opacity: .9;
+}
+
+.container {
+  width: 92%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 22px 18px 40px;
+  background: #eef5ff;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #e6424a;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: #e6424a;
+  color: white;
+  padding: 10px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d9343d;
+}
+
+#map {
+  width: 100%;
+  height: 460px;
+  border-radius: 10px;
+}
+
+.error {
+  color: #c62828;
+  font-weight: bold;
+}
+
+#top5 li {
+  margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+  #map {
+    height: 380px;
+  }
+
+}
+.menu-card{
+    display:flex;
+    align-items:center;
+
+    width:100%;
+    min-height:95px;
+
+    padding:18px;
+    margin:15px 0;
+
+    text-decoration:none;
+
+    background:#ffffff;
+
+    border:1.5px solid #f3c7c7;
+    border-radius:22px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+
+    transition:.2s;
+}
+
+.menu-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.icon{
+
+    width:68px;
+    height:68px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#ff6b6b,#e63946);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:34px;
+    color:white;
+
+    flex-shrink:0;
+}
+
+.text{
+
+    flex:1;
+
+    margin-left:18px;
+}
+
+.text h2{
+
+    margin:0;
+
+    color:#e53935;
+
+    font-size:22px;
+
+    font-weight:bold;
+}
+
+.text p{
+
+    margin-top:8px;
+
+    color:#444;
+
+    font-size:16px;
+}
+
+.arrow{
+
+    font-size:42px;
+
+    color:#e53935;
+
+    font-weight:bold;
+}
+
+/* しばコレ共通UI */
+.shibakore-page main.evacuation-page{width:min(100%,460px);max-width:460px;margin:0 auto;padding:15px 15px 98px;background:transparent}
+.shibakore-page .evacuation-page .menu-card{display:grid;grid-template-columns:54px minmax(0,1fr) 18px;gap:12px;width:100%;max-width:100%;min-height:86px;margin:0 0 14px;padding:14px;border:1px solid #f0d3d4;border-radius:19px;background:linear-gradient(135deg,#fff,#fff7f6);box-shadow:0 9px 24px rgba(92,42,42,.08)}
+.shibakore-page .evacuation-page .menu-card .icon{width:54px;height:54px;border-radius:17px;font-size:26px}
+.shibakore-page .evacuation-page .menu-card .text{min-width:0;margin:0}
+.shibakore-page .evacuation-page .menu-card .text h2{margin:0 0 4px;color:#d9444c;font-size:18px}
+.shibakore-page .evacuation-page .menu-card .text p{margin:0;color:#68716a;font-size:11px;line-height:1.5}
+.shibakore-page .evacuation-page .menu-card .arrow{font-size:25px;color:#d9444c}
+.shibakore-page .evacuation-page .card{width:100%;max-width:100%;margin-bottom:13px;padding:17px;overflow:hidden;border:1px solid #e3e9e0;border-radius:19px;box-shadow:0 9px 24px rgba(43,73,38,.09)}
+.shibakore-page .evacuation-page .card h2{margin:0 0 13px;font-size:20px}
+.shibakore-page .evacuation-page #nearestInfo h3{margin:0 0 12px;font-size:18px}
+.shibakore-page .evacuation-page #nearestInfo p{font-size:13px;line-height:1.55}
+.shibakore-page .evacuation-page #nearestInfo button{width:100%;margin-top:5px;border-radius:13px;font-size:14px;font-weight:bold}
+.shibakore-page .evacuation-page #top5{margin:0;padding-left:23px}.shibakore-page .evacuation-page #top5 li{padding:3px 0;font-size:13px;line-height:1.5}
+.shibakore-page .evacuation-page #map{height:360px;border-radius:15px}
+.shibakore-page .evac-header{width:100%;max-width:460px;margin:0 auto;padding-right:58px;padding-left:58px}
+.shibakore-page .evac-header .back-button{top:calc(20px + env(safe-area-inset-top));left:15px}
+.shibakore-page .evac-header .app-name,.shibakore-page .evac-header h1,.shibakore-page .evac-header p{width:100%;text-align:center}
+@media(max-width:480px){
+  .shibakore-page .evac-header{min-height:126px;padding-top:calc(27px + env(safe-area-inset-top));padding-bottom:20px}
+  .shibakore-page .evac-header h1{font-size:25px;line-height:1.25}
+  .shibakore-page .evac-header p{font-size:12px;line-height:1.45}
+  .shibakore-page main.evacuation-page{margin:0 auto;padding:14px 13px 98px}
+}
