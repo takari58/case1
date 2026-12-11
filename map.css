@@ -9,12 +9,10 @@ body {
     height: 100%;
 }
 body {
-    font-family:
-        "Yu Gothic",
-        "Meiryo",
-        sans-serif;
+    font-family:"Yu Gothic","Meiryo",sans-serif;
     background: #f5f5f5;
-    overflow: hidden;
+    overflow-y:auto;
+    overflow-x:hidden;
 }
 header {
     height: 58px;
@@ -129,7 +127,7 @@ header h1 {
 .route-message {
     margin-top: 5px;
     color: #666;
-    font-size: 10px;
+    font-size: 12px;
 }
 .route-error {
     color: #e74c3c;
@@ -137,13 +135,12 @@ header h1 {
     padding-top: 8px;
 }
 #map {
-    width: 100%;
-    height:
-        calc(
-            100vh - 250px
-        );
     position: relative;
-    z-index: 1;
+    width: 100%;
+    height:calc(100vh - 250px);
+    z-index:1;
+    margin-bottom:80px;
+
 }
 .custom-marker {
     background: transparent;
@@ -187,9 +184,9 @@ header h1 {
     border-radius: 50%;
     box-shadow:
         0 0 0 7px
-        rgba(33,150,243, 0.25),
+        rgba(33, 150,243, 0.25),
         0 2px 7px
-        rgba( 0,0, 0,0.4);
+        rgba(0,0,0,0.4);
 }
 .leaflet-popup-content {
     margin: 14px;
@@ -237,7 +234,7 @@ header h1 {
 #locationButton {
     position: absolute;
     right: 15px;
-    bottom: 80px;
+    bottom: 5px;
     z-index: 1000;
     width: 50px;
     height: 50px;
@@ -254,10 +251,11 @@ header h1 {
     cursor: pointer;
     transition:
         all 0.2s ease;
-}#compassButton{
+}
+#compassButton{
     position:absolute;
     right:75px;
-    bottom:80px;
+    bottom:5px;
     width:50px;
     height:50px;
     border:none;
@@ -271,7 +269,7 @@ header h1 {
 #layerButton{
     position:absolute;
     right:135px;
-    bottom:80px;
+    bottom:5px;
     width:50px;
     height:50px;
     border:none;
@@ -334,7 +332,7 @@ header h1 {
     font-size: 13px;
 }
 .legend-icon.tourist {
-    background: #e85c00;
+    background: #f39c12;
 }
 .legend-icon.temple {
     background: #8e44ad;
@@ -384,7 +382,6 @@ header h1 {
         gap: 25px;
         font-size: 15px;
     }
-
     #map {
         height:
             calc(
