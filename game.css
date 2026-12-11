@@ -10,4 +10,18 @@ header h1{font-size:24px}
 #resetButton{margin:15px;padding:10px 20px;background:#555;color:white;border:0;border-radius:6px;font-size:16px;cursor:pointer}
 #resetButton:hover{background:#333}
 .achievement-link{display:inline-block;margin-top:18px;padding:11px 18px;border-radius:20px;background:#fff3cd;color:#8a6500;font-weight:bold;text-decoration:none;border:1px solid #f1cf57}
+.leaflet-popup-content{width:220px !important;text-align:center}
+.leaflet-popup-content h3{margin:0 0 10px 0;font-size:18px}
+.spot-image{width:200px;height:150px;object-fit:cover;border-radius:10px;border:1px solid #ccc}
+.leaflet-popup-content p{margin-top:8px}
+.quiz-notice{width:calc(100% - 40px);max-width:500px;margin:15px auto;padding:20px;box-sizing:border-box;background:linear-gradient(135deg,#fff8df,#fff2b8);border:2px solid #f5b942;border-radius:18px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.15);animation:popIn .4s ease}
+.quiz-notice .arrival{font-size:16px;font-weight:bold;color:#e58a00;margin-bottom:8px}
+.quiz-notice .spot-name{font-size:24px;font-weight:bold;color:#333;margin:8px 0 12px}
+.quiz-notice .message{font-size:15px;color:#555;line-height:1.6;margin-bottom:15px}
+.quiz-button{display:inline-block;padding:13px 28px;background:#ff9f1c;color:white;font-size:17px;font-weight:bold;text-decoration:none;border-radius:30px;box-shadow:0 4px 8px rgba(0,0,0,.2);transition:.2s}
+.quiz-button:hover{background:#f28705;transform:translateY(-2px)}
+.rare-notice{background:linear-gradient(135deg,#fff7c2,#ffe27a);border:3px solid #f5b400;box-shadow:0 0 10px rgba(255,193,7,.5),0 5px 20px rgba(0,0,0,.18)}
+.rare-notice .arrival{color:#d88a00;font-size:18px}
+.rare-button{background:linear-gradient(135deg,#ffb300,#ff8c00)}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 @media screen and (max-width:768px){header h1{font-size:22px}}
