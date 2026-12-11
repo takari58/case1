@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マップ | しばコレ</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://raruto.github.io/leaflet-rotate/dist/leaflet-rotate-src.js"></script>
+    <link rel="stylesheet" href="map.css">
+    <link rel="stylesheet" href="app-ui.css">
+</head>
+<body class="shibakore-page">
+    <header class="page-header">
+        <a class="back-button" href="index.html" aria-label="ホームへ戻る">‹</a>
+        <p>しばコレ</p>
+        <h1>ナビ付き観光マップ</h1>
+    </header>
+    <main class="map-page">
+    <div id="categories">
+        <button class="category-btn active" data-category="all">すべて</button>
+        <button class="category-btn" data-category="観光">🏯 観光</button>
+        <button class="category-btn" data-category="グルメ">🍴 グルメ</button>
+        <button class="category-btn" data-category="交通">🚉 交通</button>
+        <button class="category-btn" data-category="公共施設">🏛 公共施設</button>
+    </div>
+      <div id="info">地図上のアイコンをクリックしてください。</div>
+      <div id="map"></div>
+    <button id="locationButton">
+        ◎
+    </button>
+    <button id = "compassButton">
+        🧭
+    </button>
+    <button id = "layerButton">
+        🛰️
+    </button>
+    </main>
+
+    <script src="collection-data.js"></script>
+    <script src="collection-tracker.js"></script>
+    <script src="map.js"></script>
+    <script src="app-ui.js"></script>
+</body>
+</html>
