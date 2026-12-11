@@ -12,4 +12,6 @@ button:hover{opacity:.8}button:active{transform:scale(.9)}
 .hidden{display:none}
 #scoreScreen{margin:50px auto 0;max-width:700px;font-size:clamp(24px,5vw,42px)}
 #scoreScreen a{display:inline-block;margin-top:24px;color:#1565c0}
+.spot-image{width:200px;max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;}
+.leaflet-popup-content{max-width:220px;text-align:center;}
 @media(max-width:480px){body{padding:12px}.quiz-container{margin:30px auto;padding:20px}button{width:88px;height:88px}}
