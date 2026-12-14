@@ -8,6 +8,14 @@ const map = L.map("map",{
     touchRotate:true,
     bearing:0
 });
+
+//URLからスポット名を取得
+const params = new URLSearchParams(window.location.search);
+const targetSpot = params.get("spot");
+
+//おすすめ検索から来たか判定
+const startFromSearch = !!targetSpot;
+
 console.log(map);
 map.touchRotate.enable();
 map.on("zoomend rotate",() => {
@@ -21,7 +29,12 @@ navigator.geolocation.getCurrentPosition(
     function(position) {
         const lat = position.coords.latitude;
         const lng = position.coords.longitude;
-        map.setView([lat, lng], 18);
+        currentPosition = {lat:lat,lng:lng}
+        //おすすめ検索から来ていない場合、現在地中心表示
+        if(!startFromSearch){
+            map.setView([lat,lng],18);
+        }
+        //現在地マーカーは表示
         updateCurrentMarker(lat,lng,position.coords.accuracy);
     }
 );
@@ -81,7 +94,7 @@ document
 let goals = [];
 
 //jsonの読み込み
-fetch("data/map-spots.json")
+fetch("map-spots.json")
 .then(res => res.json())
 .then(data => {
     goals = data;
@@ -156,8 +169,19 @@ function initializeMarkers(){
             </div>
         `);
         markers.push({
-            marker,goal
+            marker:marker,
+            goal:goal
         });
+        //おすすめ検索から指定されたスポット
+        if(
+            targetSpot && goal.name === targetSpot
+        ){
+            selectedGoal = goal;
+            //選択されたスポットを中心表示
+            map.setView([goal.lat,goal.lng],18);
+            //ポップアップ展開
+            marker.openPopup();
+        }
     });
 }
 
@@ -296,7 +320,7 @@ function updateCurrentMarker(lat,lng,accuracy) {
             }
         ).addTo(map);
         currentMarker.bindPopup("📍 現在地")
-        currentMarker.openPopup();
+        //currentMarker.openPopup();
     }
 
     // 2回目以降
