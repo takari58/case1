@@ -81,7 +81,7 @@ document
 let goals = [];
 
 //jsonの読み込み
-fetch("data/map_spots.json")
+fetch("data/map-spots.json")
 .then(res => res.json())
 .then(data => {
     goals = data;
