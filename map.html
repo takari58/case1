@@ -7,8 +7,9 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://raruto.github.io/leaflet-rotate/dist/leaflet-rotate-src.js"></script>
-    <link rel="stylesheet" href="map.css">
     <link rel="stylesheet" href="app-ui.css">
+    <link rel="stylesheet" href="map.css">
+
 </head>
 <body class="shibakore-page">
     <header class="page-header">
@@ -24,17 +25,15 @@
         <button class="category-btn" data-category="交通">🚉 交通</button>
         <button class="category-btn" data-category="公共施設">🏛 公共施設</button>
     </div>
-      <div id="info">地図上のアイコンをクリックしてください。</div>
-      <div id="map"></div>
-    <button id="locationButton">
-        ◎
-    </button>
-    <button id = "compassButton">
-        🧭
-    </button>
-    <button id = "layerButton">
-        🛰️
-    </button>
+    <div id="info">地図上のアイコンをクリックしてください。</div>
+    <div id = "mapContainer">
+        <div id = "map"></div>
+        <div id = "mapButtons">
+            <button id="layerButton" type="button">🛰️</button>
+            <button id="compassButton" type="button">🧭</button>
+            <button id="locationButton" type="button">◎</button>
+        </div>
+    </div>
     </main>
 
     <script src="collection-data.js"></script>
