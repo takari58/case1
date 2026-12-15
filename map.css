@@ -85,14 +85,19 @@ header h1 {
 }
 #info {
     width: 100%;
-    height:120px;
+    height: 120px;
+
     background: white;
     padding: 10px 15px;
+
     text-align: center;
-    border-bottom:1px solid #ddd;
+
+    border-bottom: 1px solid #ddd;
+
     position: relative;
     z-index: 900;
-    overflow-y:auto;
+
+    overflow-y: auto;
 }
 .destination-name {
     font-size: 19px;
@@ -133,13 +138,6 @@ header h1 {
     color: #e74c3c;
     font-weight: bold;
     padding-top: 8px;
-}
-#map {
-    position: relative;
-    width: 100%;
-    z-index:1;
-    margin-bottom:80px;
-
 }
 .custom-marker {
     background: transparent;
@@ -231,9 +229,6 @@ header h1 {
     transform: scale(0.98);
 }
 #locationButton {
-    position: absolute;
-    right: 15px;
-    bottom: 5px;
     z-index: 1000;
     width: 50px;
     height: 50px;
@@ -252,9 +247,6 @@ header h1 {
         all 0.2s ease;
 }
 #compassButton{
-    position:absolute;
-    right:75px;
-    bottom:5px;
     width:50px;
     height:50px;
     border:none;
@@ -266,9 +258,6 @@ header h1 {
         0 3px 10px rgba(0,0,0,.3);
 }
 #layerButton{
-    position:absolute;
-    right:135px;
-    bottom:5px;
     width:50px;
     height:50px;
     border:none;
@@ -381,21 +370,6 @@ header h1 {
         gap: 25px;
         font-size: 15px;
     }
-    #map {
-        height:
-            calc(
-                100vh - 184px
-            );
-    }
-    /*
-    #locationButton {
-        right: 12px;
-        bottom: 75px;
-        width: 48px;
-        height: 48px;
-        line-height: 48px;
-    }
-    */
     #legend {
         left: 10px;
         bottom: 75px;
@@ -425,17 +399,108 @@ header h1 {
             bottom left;
     }
 }
-.map-page{
-    position:relative;
-}
-#locationButton,
-#compassButton,
-#layerButton{
-    position:absolute;
-    bottom:85px;
-    width:50px;
-    height:50px;
-    z-index:1000;
+/* 地図画面全体 */
+body.shibakore-page main.map-page {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
 }
 
+/* 地図のコンテナ */
+#mapContainer {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
 
+/* 地図本体 */
+#map {
+    width: 100%;
+    height: calc(100dvh - 430px);
+    min-height: 200px;
+    margin: 0;
+}
+
+/* 地図操作ボタン */
+#mapButtons {
+    position: absolute;
+    right: 15px;
+    bottom: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+/* ボタン共通 */
+#mapButtons button {
+    position: static;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    font-size: 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+/* ===== 地図画面専用の調整 ===== */
+
+/* 案内情報の高さを固定 */
+body.shibakore-page .map-page #info {
+    height:auto;
+    min-height:66px;
+    overflow:visible;
+    padding:10px 15px;
+}
+
+/* 地図全体 */
+body.shibakore-page .map-page #mapContainer {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* 地図本体 */
+body.shibakore-page .map-page #map {
+    width: 100%;
+    height: 400px;
+    min-height: 0;
+    margin: 0;
+}
+
+/* 地図操作ボタン */
+body.shibakore-page .map-page #mapButtons {
+    position: absolute;
+    right: 15px;
+    bottom: 20px;
+
+    display: flex;
+    gap: 10px;
+
+    z-index: 1000;
+}
+
+/* 3つのボタン共通 */
+body.shibakore-page .map-page #mapButtons button {
+    position: static;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: white;
+
+    font-size: 24px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.3);
+
+    cursor: pointer;
+}
