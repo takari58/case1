@@ -8,6 +8,35 @@ const map = L.map("map",{
     touchRotate:true,
     bearing:0
 });
+// 地図の高さを自動調整
+function resizeMap() {
+    const mapElement =document.getElementById("map");
+    const mapContainer =document.getElementById("mapContainer");
+    const footer =document.querySelector(".sk-bottom-nav");
+    const footerTop = footer
+        ? footer.getBoundingClientRect().top
+        : window.innerHeight;
+    const mapTop =mapContainer.getBoundingClientRect().top;
+    const margin = 10;
+    const availableHeight =footerTop - mapTop - margin;
+    mapElement.style.height =Math.max(0, availableHeight) + "px";
+    map.invalidateSize();
+}
+// ページ読み込み完了時
+window.addEventListener(
+    "load",
+    resizeMap
+);
+
+// 画面サイズ変更時
+window.addEventListener(
+    "resize",
+    resizeMap
+);
+
+requestAnimationFrame(() => {
+    resizeMap();
+});
 
 //URLからスポット名を取得
 const params = new URLSearchParams(window.location.search);
@@ -214,6 +243,9 @@ function startNavigation(goal) {
                 📍 現在地を取得しています...
             </div>
         `;
+        requestAnimationFrame(()=>{
+            resizeMap();
+        })
 
     // 保存済み現在地を利用
     if(currentPosition){
@@ -441,6 +473,9 @@ async function showRoute(
             </div>
             <div class="route-message">🧭 青い線に沿って進んでください</div>
         `;
+        requestAnimationFrame(()=>{
+            resizeMap();
+        })
     }
     catch (error) {
         console.error(error);
