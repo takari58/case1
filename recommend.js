@@ -110,9 +110,17 @@ function searchSpots() {
         };
     });
 
+    // 得点が高い順に並べる
     results.sort((a, b) => b.totalScore - a.totalScore);
+    // 5番目のスポットの得点を取得
+    const fifthScore =
+        results[Math.min(4, results.length - 1)].totalScore;
+    // 5位と同じ得点以上のスポットをすべて取得
+    const topResults = results.filter(
+        spot => spot.totalScore >= fifthScore
+    );
 
-    const topResults = results.slice(0, 5);
+    // 結果表示
     displayResults(topResults);
 }
 
@@ -123,13 +131,24 @@ function displayResults(results) {
 
     resultList.innerHTML = "";
 
+    let rank = 1;
+
     results.forEach((spot, index) => {
+
+        // 前のスポットより得点が低い場合だけ順位を更新
+        if (
+            index > 0 &&
+            spot.totalScore < results[index - 1].totalScore
+        ) {
+            rank = index + 1;
+        }
+
         const card = document.createElement("div");
         card.className = "spot-card";
         const selectedPurposeText = selectedPurposes.join("・");
 
         card.innerHTML = `
-            <div class="rank">${index + 1}位</div>
+        <div class="rank">${rank}位</div>
             <h3>${spot.name}</h3>
             <div class="score">おすすめ度 ${spot.totalScore}点</div>
             <p>${spot.description}</p>
