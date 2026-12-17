@@ -229,7 +229,7 @@ function initializeMarkers(){
         if(
             targetSpot && goal.name === targetSpot
         ){
-            selectedGoal = goal;
+            //selectedGoal = goal;
             //選択されたスポットを中心表示
             map.setView([goal.lat,goal.lng],18);
             //ポップアップ展開
