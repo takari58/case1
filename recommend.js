@@ -109,19 +109,16 @@ function searchSpots() {
             totalScore
         };
     });
-
     // 得点が高い順に並べる
     results.sort((a, b) => b.totalScore - a.totalScore);
     // 5番目のスポットの得点を取得
-    const fifthScore =
-        results[Math.min(4, results.length - 1)].totalScore;
-    // 5位と同じ得点以上のスポットをすべて取得
-    const topResults = results.filter(
-        spot => spot.totalScore >= fifthScore
-    );
-
+    const fifthScore =results[Math.min(4, results.length - 1)].totalScore;
+    // 5位と同じ得点以上のスポットを取得
+    const topResults = results.filter(spot => spot.totalScore >= fifthScore);
+    // 最大10件までに制限
+    const limitedResults = topResults.slice(0, 10);
     // 結果表示
-    displayResults(topResults);
+    displayResults(limitedResults);
 }
 
 // 結果表示
