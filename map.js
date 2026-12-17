@@ -308,7 +308,8 @@ function updateCurrentMarker(lat,lng,accuracy) {
         currentMarker = L.marker(
             [lat, lng],
             {
-                icon: currentIcon
+                icon: currentIcon,
+                zIndexOffset:1000    //現在地アイコンを最前に表示
             }
         ).addTo(map);
         currentMarker.bindPopup("📍 現在地")
