@@ -8,6 +8,13 @@ const map = L.map("map",{
     touchRotate:true,
     bearing:0
 });
+
+let currentMarker = null;
+let routeLine = null;
+let watchId = null;
+let selectedGoal = null;
+let currentPosition = null;
+
 // 地図の高さを自動調整
 function resizeMap() {
     const mapElement =document.getElementById("map");
@@ -50,20 +57,47 @@ map.on("zoomend rotate",() => {
 
 console.log("touchRotate =",map.touchRotate);
 
-//初期位置を現在地に
-navigator.geolocation.getCurrentPosition(
-    function(position) {
-        const lat = position.coords.latitude;
-        const lng = position.coords.longitude;
-        currentPosition = {lat:lat,lng:lng}
-        //おすすめ検索から来ていない場合、現在地中心表示
-        if(!startFromSearch){
-            map.setView([lat,lng],18);
+// 現在地を継続して取得
+let firstLocation = true;
+if (navigator.geolocation) {
+    watchId = navigator.geolocation.watchPosition(
+        function(position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            const accuracy = position.coords.accuracy;
+            // 現在地を保存
+            currentPosition = {lat: lat,lng: lng};
+            // 現在地マーカーを更新
+            updateCurrentMarker(lat,lng,accuracy);
+            // 初回の位置取得
+            if (firstLocation) {
+                firstLocation = false;
+                // おすすめ検索から来ていない場合
+                if (!startFromSearch) {
+                    map.setView([lat, lng], 18);
+                }
+                return;
+            }
+            // ナビ中は現在地に追従
+            if (selectedGoal) {
+                map.panTo([lat, lng],{animate: false});
+                // ルートを更新
+                showRoute(lat,lng,selectedGoal);
+            }
+        },
+        function(error) {
+            console.error(
+                "位置情報エラー:",
+                error
+            );
+        },
+        {
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 10000
         }
-        //現在地マーカーは表示
-        updateCurrentMarker(lat,lng,position.coords.accuracy);
-    }
-);
+    );
+}
 
 //openstreetmap
 const osmLayer =
@@ -127,19 +161,12 @@ fetch("data/map-spots.json")
     initializeMarkers();
 });
 
-
 const categoryColors = {
     "観光": "#f39c12",
     "グルメ": "#e74c3c",
     "交通": "#3498db",
     "公共施設": "#27ae60",
 };
-
-let currentMarker = null;
-let routeLine = null;
-let watchId = null;
-let selectedGoal = null;
-let currentPosition = null;
 
 let inCompassMode = false;
 
@@ -223,109 +250,43 @@ function selectGoal(name) {
     startNavigation(goal);
 }
 
-//ナビ開始
+// ナビ開始
 function startNavigation(goal) {
     selectedGoal = goal;
-    document
-        .getElementById("info")
-        .innerHTML = `
-            <div class="destination-name">
-                ${goal.icon}
-                ${goal.name}
-            </div>
-            <div class="destination-category">
-                ${goal.category}
-            </div>
-            <div class="loading-message">
-                📍 現在地を取得しています...
-            </div>
-        `;
-        requestAnimationFrame(()=>{
-            resizeMap();
-        })
-
-    // 保存済み現在地を利用
-    if(currentPosition){
+    // 案内情報を表示
+    document.getElementById("info").innerHTML = `
+        <div class="destination-name">
+            ${goal.icon}
+            ${goal.name}
+        </div>
+        <div class="destination-category">
+            ${goal.category}
+        </div>
+        <div class="loading-message">
+            📍 現在地を取得しています...
+        </div>
+    `;
+    // 地図の高さを調整
+    requestAnimationFrame(() => {
+        resizeMap();
+    });
+    // 現在地を取得済みならルート表示
+    if (currentPosition) {
+        map.panTo(
+            [
+                currentPosition.lat,
+                currentPosition.lng
+            ],
+            {
+                animate: false
+            }
+        );
         showRoute(
-        currentPosition.lat,
-        currentPosition.lng,
-        goal
+            currentPosition.lat,
+            currentPosition.lng,
+            goal
         );
     }
-
-    // 位置情報が使えるか確認
-    if (!navigator.geolocation) {
-        alert(
-            "このブラウザでは位置情報を利用できません。"
-        );
-        return;
-    }
-    
-    if(watchId !== null){
-        navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-    }
-
-    // 現在地を監視
-    watchId = navigator.geolocation.watchPosition(
-        function(position) {
-            const myLat =
-                position.coords.latitude;
-            const myLng =
-                position.coords.longitude;
-            const accuracy =
-                position.coords.accuracy;
-            currentPosition = {
-                lat: myLat,
-                lng: myLng
-            };
-            updateCurrentMarker(
-                myLat,
-                myLng,
-                accuracy
-            );
-            // GPSの位置に合わせて地図を移動
-            map.panTo(
-                [myLat, myLng],
-                {
-                    animate: false
-                }
-            );
-            if (selectedGoal) {
-                showRoute(
-                    myLat,
-                    myLng,
-                    selectedGoal
-                );
-            }
-        },
-        function(error) {
-            console.error(
-                "位置情報エラー:",
-                error
-            );
-            if (error.code === 1) {
-                alert(
-                    "位置情報の利用が許可されていません。"
-                );
-            }
-            else if (error.code === 2) {
-                alert(
-                    "現在地を取得できませんでした。"
-                );
-            }
-            else if (error.code === 3) {
-                alert(
-                    "現在地の取得がタイムアウトしました。"
-                );
-            }
-        },
-        {
-            enableHighAccuracy: true,
-            maximumAge: 0,
-            timeout: 10000
-        }
-    );
 }
 
 // 現在地マーカー
