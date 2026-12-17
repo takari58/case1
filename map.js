@@ -13,11 +13,10 @@ function resizeMap() {
     const mapElement =document.getElementById("map");
     const mapContainer =document.getElementById("mapContainer");
     const footer =document.querySelector(".sk-bottom-nav");
-    const footerTop = footer
-        ? footer.getBoundingClientRect().top
-        : window.innerHeight;
+
+    const footerTop = footer ? footer.getBoundingClientRect().top : window.innerHeight;
     const mapTop =mapContainer.getBoundingClientRect().top;
-    const margin = 10;
+    const margin = 5;
     const availableHeight =footerTop - mapTop - margin;
     mapElement.style.height =Math.max(0, availableHeight) + "px";
     map.invalidateSize();
@@ -27,13 +26,11 @@ window.addEventListener(
     "load",
     resizeMap
 );
-
 // 画面サイズ変更時
 window.addEventListener(
     "resize",
     resizeMap
 );
-
 requestAnimationFrame(() => {
     resizeMap();
 });
@@ -254,7 +251,6 @@ function startNavigation(goal) {
         currentPosition.lng,
         goal
         );
-        return;
     }
 
     // 位置情報が使えるか確認
@@ -265,6 +261,11 @@ function startNavigation(goal) {
         return;
     }
     
+    if(watchId !== null){
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+    }
+
     // 現在地を監視
     watchId = navigator.geolocation.watchPosition(
         function(position) {
@@ -283,15 +284,13 @@ function startNavigation(goal) {
                 myLng,
                 accuracy
             );
-            if(inCompassMode){
-                map.setView(
-                    [myLat,myLng],
-                    map.getZoom(),
-                    {
-                        animate:false
-                    }
-                );
-            }
+            // GPSの位置に合わせて地図を移動
+            map.panTo(
+                [myLat, myLng],
+                {
+                    animate: false
+                }
+            );
             if (selectedGoal) {
                 showRoute(
                     myLat,
@@ -587,8 +586,7 @@ document
     toggleCompass
 );
 function toggleCompass(){
-    inCompassMode =
-        !inCompassMode;
+    inCompassMode = !inCompassMode;
     if(!inCompassMode){
         map.dragging.enable();
         map.setBearing(0);
@@ -597,6 +595,12 @@ function toggleCompass(){
             handleOrientation,
             true
         );
+        window.removeEventListener(
+            "deviceorientationabsolute",
+            handleOrientation,
+            true
+        );
+        firstHeading = true;
         return;
     }
     if(
@@ -616,13 +620,14 @@ function toggleCompass(){
         });
     }else{
         startCompass();
-        map.dragging.disable();
+        //map.dragging.disable();
     }
 }
 
 //コンパス処理
 function startCompass(){
-    if("ondeviceorientationabsolute"in window){
+    map.dragging.disable();
+    if("ondeviceorientationabsolute" in window){
         window.addEventListener(
             "deviceorientationabsolute",
             handleOrientation,
@@ -699,5 +704,3 @@ function handleOrientation(event){
              `rotate(0deg)`;    
     }
 }
-
-//console.log(goals);
