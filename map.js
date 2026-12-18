@@ -56,6 +56,14 @@ map.on("zoomend rotate",() => {
     map.invalidateSize();
 });
 
+let isUserInteracting = false;
+map.on("movestart",()=>{
+    isUserInteracting = true;
+});
+map.on("moveend",()=>{
+    isUserInteracting = false;
+});
+
 console.log("touchRotate =",map.touchRotate);
 
 // 現在地を継続して取得
@@ -645,10 +653,12 @@ function handleOrientation(event){
     if(diff < 1){
         return;
     }
-    /*
+    if(isUserInteracting){
+        return;
+    }
     map.setBearing(
         -smoothHeading
-    );*/
+    );
     const arrow =
         document.getElementById(
             "arrow"
