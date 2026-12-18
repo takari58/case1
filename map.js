@@ -78,11 +78,10 @@ if (navigator.geolocation) {
                 }
                 return;
             }
-            // ナビ中は現在地に追従
+            // ナビ中は現在地マーカーとルートを更新
             if (selectedGoal) {
-                map.panTo([lat, lng],{animate: false});
                 // ルートを更新
-                showRoute(lat,lng,selectedGoal);
+                showRoute(lat, lng, selectedGoal);
             }
         },
         function(error) {
@@ -272,15 +271,6 @@ function startNavigation(goal) {
     });
     // 現在地を取得済みならルート表示
     if (currentPosition) {
-        map.panTo(
-            [
-                currentPosition.lat,
-                currentPosition.lng
-            ],
-            {
-                animate: false
-            }
-        );
         showRoute(
             currentPosition.lat,
             currentPosition.lng,
