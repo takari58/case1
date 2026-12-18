@@ -645,9 +645,10 @@ function handleOrientation(event){
     if(diff < 1){
         return;
     }
+    /*
     map.setBearing(
         -smoothHeading
-    );
+    );*/
     const arrow =
         document.getElementById(
             "arrow"
