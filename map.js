@@ -6,7 +6,7 @@ const map = L.map("map",{
     minZoom:5,
     rotate:true,
     touchRotate:true,
-    bearing:0
+    bearing:0,
     dragging:true
 });
 
