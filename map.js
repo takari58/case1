@@ -7,6 +7,7 @@ const map = L.map("map",{
     rotate:true,
     touchRotate:true,
     bearing:0
+    dragging:true
 });
 
 let currentMarker = null;
@@ -578,7 +579,7 @@ function toggleCompass(){
 
 //コンパス処理
 function startCompass(){
-    map.dragging.disable();
+    map.dragging.enable();
     if("ondeviceorientationabsolute" in window){
         window.addEventListener(
             "deviceorientationabsolute",
